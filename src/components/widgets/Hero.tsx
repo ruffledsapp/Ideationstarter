@@ -1,11 +1,17 @@
 import Image from 'next/image';
 import { HeroProps } from '~/shared/types';
 import CTA from '../common/CTA';
+import IconSnow from './IconSnow';
+import IconParticles from './IconParticles';
+import FloatingOrbs from './FloatingOrbs';
 
 const Hero = ({ title, subtitle, tagline, callToAction, callToAction2, image }: HeroProps) => {
   return (
-    <section id="heroOne">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <section id="heroOne" className="relative overflow-hidden">
+      <FloatingOrbs orbCount={10} />
+      <IconSnow iconCount={25} />
+      <IconParticles particleCount={35} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
         <div className="py-12 md:py-20">
           <div className="mx-auto max-w-4xl pb-10 text-center md:pb-16">
             {tagline && (
